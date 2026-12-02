@@ -7,6 +7,10 @@ MM.area({
   id:'mural', layout:'mural',
   filtros:[{campo:'categoria', rotulo:{pt:'Tipo', es:'Tipo'}}],
   itens:[
+    {id:'academy-perio', data:'2026-12-02', categoria:{pt:'Academy',es:'Academy'},
+     titulo:{pt:'Primeira aula no Onboarding Comercial: Periodontia',es:'Primera clase en el Onboarding Comercial: Periodoncia'},
+     resumo:{pt:'A explicação do curso de Periodontia já está na Academy, na aba Comercial.',es:'La explicación del curso de Periodoncia ya está en la Academy, en la pestaña Comercial.'},
+     testar:{url:'../academy/index.html#curso/onboarding-comercial/periodontia', dica:{pt:'Abre a aula direto.',es:'Abre la clase directo.'}}},
     {id:'login', data:'2026-11-26', categoria:{pt:'Portal',es:'Portal'},
      titulo:{pt:'Portal fechado com login e senha',es:'Portal cerrado con login y contraseña'},
      resumo:{pt:'O Mundo Marketing agora só abre para quem foi convidado. Cada pessoa entra com o próprio e-mail e senha, e o seu nome aparece no canto da barra.',es:'Mundo Marketing ahora solo abre para quien fue invitado. Cada persona entra con su e-mail y contraseña, y su nombre aparece en la barra.'}},

@@ -57,7 +57,13 @@ var ACADEMY = {
     {id:'onboarding-comercial', aba:'comercial', cor:'#34AED6', icone:'vendas',
      titulo:{pt:'Onboarding Comercial', es:'Onboarding Comercial'},
      descricao:{pt:'Tudo que o time comercial precisa saber para começar: cursos, público, argumentos e ferramentas. Material em preparação.', es:'Todo lo que el equipo comercial necesita saber para empezar: cursos, público, argumentos y herramientas. Material en preparación.'},
-     modulos:[]},
+     modulos:[
+       {titulo:{pt:'Os cursos', es:'Los cursos'}, aulas:[
+         {id:'periodontia', titulo:{pt:'Especialização em Periodontia', es:'Especialización en Periodoncia'}, youtube:'74kXYDnIRrM',
+          descricao:{pt:'Explicação do curso de Periodontia para o time comercial: o que o aluno aprende, para quem é e como apresentar ao lead.', es:'Explicación del curso de Periodoncia para el equipo comercial: qué aprende el alumno, para quién es y cómo presentarlo al lead.'},
+          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-periodoncia'}]}
+       ]}
+     ]},
 
     {id:'onboarding-cs', aba:'cs', cor:'#8ACBBD', icone:'atendimento',
      titulo:{pt:'Onboarding CS', es:'Onboarding CS'},
