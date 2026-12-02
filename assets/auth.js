@@ -50,19 +50,22 @@
     return c.auth.getSession().then(function(r){ var s = r.data && r.data.session; gravarCookie(s); return s; });
   }).catch(function(){ return null; });
 
-  // nome e botão "Sair" na barra do portal
+  // nome e botão "Sair": na barra do portal ou, na Videoteca, ao lado do PT/ES
   if (!semLogin) MM.auth.pronto.then(function(s){
     if (!s) return;
-    var bar = document.querySelector('.pbar .wrap');
+    var bar = document.querySelector('.pbar .wrap'), lang = bar && bar.querySelector('.lang');
+    if (!bar){ lang = document.querySelector('.vlang'); bar = lang && lang.parentNode; }
     if (!bar || bar.querySelector('.usr')) return;
     var u = s.user || {}, nome = (u.user_metadata && (u.user_metadata.nome || u.user_metadata.full_name)) || (u.email || '').split('@')[0];
     var es = window.MM_LANG === 'es';
     var box = document.createElement('div'); box.className = 'usr';
     var n = document.createElement('span'); n.className = 'usr-n'; n.textContent = nome; n.title = u.email || '';
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'usr-sair'; b.textContent = es ? 'Salir' : 'Sair';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'usr-sair';
+    b.title = (es ? 'Salir de Mundo Marketing' : 'Sair do Mundo Marketing') + (u.email ? ' (' + u.email + ')' : '');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span></span>';
+    b.querySelector('span').textContent = es ? 'Salir' : 'Sair';
     b.addEventListener('click', MM.auth.sair);
     box.appendChild(n); box.appendChild(b);
-    var lang = bar.querySelector('.lang');
     if (lang) bar.insertBefore(box, lang); else bar.appendChild(box);
   });
 })();

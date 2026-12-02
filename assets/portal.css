@@ -239,11 +239,12 @@ dialog.det::backdrop{background:rgba(2,5,10,.7);-webkit-backdrop-filter:blur(6px
 .pasta-h h2{font-size:20px;letter-spacing:-.02em;margin:0}
 .pasta-h small{color:var(--muted);font-size:13px}
 /* usuário logado na barra */
-.usr{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:10px;font-size:13px}
-.usr-n{color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.usr-sair{border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;border-radius:9px;padding:5px 10px;cursor:pointer}
-.usr-sair:hover{border-color:var(--accent-2)}
-@media (max-width:760px){.usr-n{display:none}}
+.usr{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:10px;font-size:13px;flex:none}
+.usr-n{color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usr-sair{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;border-radius:9px;padding:6px 11px;cursor:pointer}
+.usr-sair:hover{border-color:#FF6B6B;color:#FF9C9C;background:rgba(255,107,107,.08)}
+@media (max-width:1320px){.usr-n{display:none}}
+@media (max-width:1180px){.pnav a{padding:7px 8px;font-size:13.5px}}
 
 /* perfis por papel: direção, coordenação e professores com cores próprias */
 .papel-dir{--pc:#F4BE4F}.papel-coord{--pc:#34AED6}.papel-prof{--pc:#8ACBBD}
