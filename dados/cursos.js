@@ -4,6 +4,13 @@
    codigo = como o curso aparece na Videoteca, para contar e abrir os vídeos.
    Turmas, valores, cronograma de módulos e PDFs vêm de dados/cursos-material.js (material comercial do Drive),
    gerado por ferramentas/cursos/gerar_cursos.py. Quando há turma nos dois, vale a do material comercial. */
+/* Drive dedicado aos materiais: cole os links aqui (pasta compartilhada como "qualquer pessoa da empresa com o link").
+   DRIVE_MATERIAIS = pasta raiz (botão no topo da página).
+   DRIVE_CURSOS    = pasta de cada curso, pelo nome exato do curso nesta lista (ex.: 'Esp. Endodoncia').
+   DRIVE_TURMAS    = pasta de cada turma, pelo código (ex.: 'T56', 'T388', 'BLEFARO', 'MPA-1'). */
+var DRIVE_MATERIAIS = '';
+var DRIVE_CURSOS = {};
+var DRIVE_TURMAS = {};
 var CURSOS_COORD = {"c_eric": "Dr. Eric Tinoco", "c_vinicius": "Dr. Vinicius Porto", "c_gustavo": "Dr. Luis Gustavo Tramontin", "c_henrique": "Dr. Henrique Quevedo", "c_john": "Dr. John Alexis", "c_augusto": "Dr. Augusto Rodrigues", "c_juan": "Dr. Juan Carlos Castañeda", "c_fabricio": "Dr. Fabricio Valarelli", "c_andreia": "Dra. Andreia Pavani", "c_vanessa": "Dra. Vanessa Dainezi", "c_patrick": "Dr. Patrick Alves", "c_suedam": "Dr. Valdey Suedam", "c_mariel": "Dra. Mariel Ruivo Biancardi", "c_claudia": "Dra. Claudia Pinheiro", "c_glauco": "Dr. Glauco Melo"};
 var CURSOS = [
 {
@@ -524,9 +531,9 @@ MM.area({
     return CURSOS.map(function(c){
       // turmas: as do material comercial têm prioridade; as do Gravações Técnicas completam
       var mat = MAT.turmas.filter(function(t){ return t.curso === c.nome; });
-      var turmas = mat.map(function(t){ return {t:t.codigo.replace('-2', ' (entrada 2)'), inicio:iso(t.inicio), m:t}; });
+      var turmas = mat.map(function(t){ return {t:t.codigo.replace('-2', ' (entrada 2)'), inicio:iso(t.inicio), m:t, drive:DRIVE_TURMAS[t.codigo] || ''}; });
       c.turmas.forEach(function(t){
-        if (!turmas.some(function(x){ return t.t && x.t.indexOf(t.t.split(' ')[0]) === 0; }) && !(t.t === '' && turmas.length)) turmas.push({t:t.t, inicio:t.inicio, m:t.m});
+        if (!turmas.some(function(x){ return t.t && x.t.indexOf(t.t.split(' ')[0]) === 0; }) && !(t.t === '' && turmas.length)) turmas.push({t:t.t, inicio:t.inicio, m:t.m, drive:DRIVE_TURMAS[t.t] || DRIVE_TURMAS[(t.m || {}).codigo] || ''});
       });
       turmas.sort(function(a,b){ return (a.inicio || '9').localeCompare(b.inicio || '9'); });
       var futuras = turmas.filter(function(t){ return t.inicio && t.inicio >= hoje; });
@@ -571,7 +578,7 @@ MM.area({
         id: c.nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),
         titulo: c.nome,
         // dados crus para a página própria de cursos (cursos/index.html)
-        tipo: c.tipo, coordIds: c.coord, turmasDet: turmas, geral: ger, nVideos: nv, codigo: c.codigo, site: c.site,
+        tipo: c.tipo, coordIds: c.coord, turmasDet: turmas, geral: ger, nVideos: nv, codigo: c.codigo, site: c.site, drive: DRIVE_CURSOS[c.nome] || '',
         categoria: c.tipo === 'esp' ? {pt:'Especialização', es:'Especialización'} : c.tipo === 'pos' ? {pt:'Pós-graduação', es:'Posgrado'} : {pt:'Diplomado', es:'Diplomado'},
         coordenador: coords,
         situacao: futuras.length ? {pt:'Com turma marcada', es:'Con grupo programado'} : (semData ? {pt:'Sem data', es:'Sin fecha'} : {pt:'Sem turma futura', es:'Sin grupo futuro'}),

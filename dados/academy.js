@@ -13,7 +13,8 @@
 var ACADEMY = {
   abas: [
     {id:'marketing', titulo:{pt:'Marketing', es:'Marketing'}, descricao:{pt:'Os cursos do time de marketing.', es:'Los cursos del equipo de marketing.'}},
-    {id:'comercial', titulo:{pt:'Comercial', es:'Comercial'}, descricao:{pt:'Onboarding do time comercial.', es:'Onboarding del equipo comercial.'}}
+    {id:'comercial', titulo:{pt:'Comercial', es:'Comercial'}, descricao:{pt:'Onboarding do time comercial.', es:'Onboarding del equipo comercial.'}},
+    {id:'cs', titulo:{pt:'CS', es:'CS'}, descricao:{pt:'Onboarding do time de CS (sucesso do aluno).', es:'Onboarding del equipo de CS (éxito del alumno).'}}
   ],
   cursos: [
     {id:'integracao', aba:'marketing', cor:'#34AED6', icone:'integracao',
@@ -56,6 +57,11 @@ var ACADEMY = {
     {id:'onboarding-comercial', aba:'comercial', cor:'#34AED6', icone:'vendas',
      titulo:{pt:'Onboarding Comercial', es:'Onboarding Comercial'},
      descricao:{pt:'Tudo que o time comercial precisa saber para começar: cursos, público, argumentos e ferramentas. Material em preparação.', es:'Todo lo que el equipo comercial necesita saber para empezar: cursos, público, argumentos y herramientas. Material en preparación.'},
+     modulos:[]},
+
+    {id:'onboarding-cs', aba:'cs', cor:'#8ACBBD', icone:'atendimento',
+     titulo:{pt:'Onboarding CS', es:'Onboarding CS'},
+     descricao:{pt:'O que o time de CS precisa saber para acompanhar o aluno: cursos, viagem, documentos, chegada e atendimento. Material em preparação.', es:'Lo que el equipo de CS necesita saber para acompañar al alumno: cursos, viaje, documentos, llegada y atención. Material en preparación.'},
      modulos:[]}
   ]
 };

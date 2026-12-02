@@ -70,6 +70,8 @@
 .empty{color:var(--muted);padding:40px 0;text-align:center}
 /* turmas e cursos que já começaram ficam apagados até entrar turma nova */
 .cc.passado{opacity:.42;filter:grayscale(.75)}
+.cr-stats .destaque b{color:var(--accent-2)}
+.cc.antigo::before{opacity:.45}
 .cc.passado:hover{opacity:.7;filter:grayscale(.3)}
 .cc.passado::before{background:var(--line-2)}
 .tchips span.old{opacity:.5;text-decoration:line-through}
@@ -122,6 +124,7 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
     <p data-es="Todas las especializaciones y diplomados: grupos, fechas de cada módulo, valores y las presentaciones para enviar al lead.">Todas as especializações e diplomados: turmas, datas de cada módulo, valores e as apresentações para mandar ao lead.</p>
     <div class="cr-stats" id="stats"></div>
     <div class="cr-top-acts">
+      <a class="lbtn pri" id="driveRaiz" hidden target="_blank" rel="noopener" data-es="Drive de materiales ↗">Drive de materiais ↗</a>
       <a class="lbtn" download href="../assets/cursos/geral/documento-informativo-comercial-pt.pdf" data-es="↓ Documento informativo comercial (PT)">↓ Documento informativo comercial (PT)</a>
       <a class="lbtn" download href="../assets/cursos/geral/documento-informativo-comercial-es.docx" data-es="↓ Documento informativo comercial (ES)">↓ Documento informativo comercial (ES)</a>
     </div>
@@ -130,6 +133,7 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
   <div class="cr-bar">
     <div class="row">
       <input id="q" type="search" placeholder="Buscar curso, coordenador ou turma (ex.: T56)" data-es-ph="Buscar curso, coordinador o grupo (ej.: T56)" autocomplete="off">
+      <div class="seg" id="periodo"></div>
       <div class="seg" id="tipo"></div>
     </div>
     <div class="chips" id="areas"></div>
@@ -168,7 +172,8 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
               c_henrique:'henrique', c_john:'john', c_juan:'juan', c_patrick:'patrick', c_suedam:'suedam', c_vanessa:'vanessa', c_vinicius:'vinicius', c_glauco:'mpa-glauco-melo'};
   var MES = {pt:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'], es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']};
   var hoje = new Date().toISOString().slice(0,10);
-  var CURS = [], estado = {q:'', tipo:'', area:''};
+  var CURS = [], estado = {q:'', tipo:'', area:'', periodo:'futuros'};
+  function ultimaTurma(c){ var ps = c.turmasDet.filter(function(t){ return t.inicio && t.inicio < hoje; }); return ps[ps.length - 1]; }
 
   function tipoNome(c){ return c.tipo === 'esp' ? T('Especialização','Especialización') : c.tipo === 'pos' ? T('Pós-graduação','Posgrado') : 'Diplomado'; }
   function areaDe(nome){ for (var i = 0; i < AREAS.length; i++) if (AREAS[i].re.test(nome)) return AREAS[i]; return AREAS[3]; }
@@ -190,12 +195,18 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
 
   function carregar(){
     var def = MM._area; if (!def) return;
-    CURS = MM.itensDe(def).map(function(it){ it.area = areaDe(it.titulo); it.prox = proxTurma(it); return it; });
+    CURS = MM.itensDe(def).map(function(it){ it.area = areaDe(it.titulo); it.prox = proxTurma(it); it.ultima = ultimaTurma(it); return it; });
+    if (window.DRIVE_MATERIAIS){ var dr = document.getElementById('driveRaiz'); dr.href = DRIVE_MATERIAIS; dr.hidden = false; }
     montarFiltros(); render();
-    var h = decodeURIComponent(location.hash.slice(1)); if (h){ var c = CURS.filter(function(x){ return x.id === h; })[0]; if (c) abrir(c); }
+    var h = decodeURIComponent(location.hash.slice(1)); if (h){ var c = CURS.filter(function(x){ return x.id === h; })[0]; if (c){ if (!c.prox) estado.periodo = 'antigos'; montarFiltros(); render(); abrir(c); } }
   }
 
   function montarFiltros(){
+    var per = document.getElementById('periodo'); per.textContent = '';
+    [['futuros', T('Cursos futuros','Cursos futuros'), CURS.filter(function(c){ return c.prox; }).length],
+     ['antigos', T('Cursos antigos','Cursos anteriores'), CURS.filter(function(c){ return c.ultima; }).length]].forEach(function(o){
+      per.appendChild(el('button', {type:'button', class:estado.periodo === o[0] ? 'on' : '', onclick:function(){ estado.periodo = o[0]; montarFiltros(); render(); }}, [o[1] + ' ', el('small', {text:String(o[2]), style:'opacity:.7'})]));
+    });
     var tipo = document.getElementById('tipo'); tipo.textContent = '';
     [['', T('Todos','Todos')], ['esp', T('Especializações','Especializaciones')], ['dipl', T('Diplomados','Diplomados')], ['pos', T('Pós-graduação','Posgrado')]].forEach(function(o){
       tipo.appendChild(el('button', {type:'button', class:estado.tipo === o[0] ? 'on' : '', text:o[1], onclick:function(){ estado.tipo = o[0]; montarFiltros(); render(); }}));
@@ -210,6 +221,8 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
   }
 
   function filtra(c){
+    if (estado.periodo === 'futuros' && !c.prox) return false;
+    if (estado.periodo === 'antigos' && !c.ultima) return false;
     if (estado.tipo && c.tipo !== estado.tipo) return false;
     if (estado.area && c.area.id !== estado.area) return false;
     if (estado.q){
@@ -223,9 +236,11 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
     var vis = CURS.filter(filtra);
     var turmas = 0, futuras = []; CURS.forEach(function(c){ c.turmasDet.forEach(function(t){ if (t.m) turmas++; if (t.inicio && t.inicio >= hoje) futuras.push({c:c, t:t}); }); });
     var st = document.getElementById('stats'); st.textContent = '';
-    [[CURS.filter(function(c){ return c.tipo === 'esp'; }).length, T('especializações','especializaciones')], [CURS.filter(function(c){ return c.tipo === 'dipl'; }).length, T('diplomados','diplomados')], [CURS.filter(function(c){ return c.tipo === 'pos'; }).length, T('pós-graduação','posgrado')],
-     [turmas, T('turmas com material','grupos con material')], [AREAS.filter(function(a){ return CURS.some(function(c){ return c.area === a; }); }).length, T('especialidades','especialidades')]].forEach(function(x){
-      st.appendChild(el('div', null, [el('b', {text:String(x[0])}), el('span', {text:x[1]})]));
+    var abertas = futuras.filter(function(f){ return f.t.m; });
+    var nTipo = function(tp){ return abertas.filter(function(f){ return f.c.tipo === tp; }).length; };
+    [[abertas.length, T('turmas abertas vendendo','grupos abiertos vendiendo'), true], [nTipo('esp'), T('de especialização','de especialización')], [nTipo('dipl'), T('de diplomado','de diplomado')],
+     [nTipo('pos'), T('de pós-graduação','de posgrado')], [CURS.filter(function(c){ return c.ultima; }).length, T('cursos com material antigo','cursos con material anterior')]].forEach(function(x){
+      st.appendChild(el('div', {class:x[2] ? 'destaque' : ''}, [el('b', {text:String(x[0])}), el('span', {text:x[1]})]));
     });
     // próximos inícios (respeita os filtros)
     var px = document.getElementById('prox'); px.textContent = '';
@@ -235,7 +250,7 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
         el('div', {class:'d', text:p.d}), el('div', {class:'m', text:p.m + ' ' + p.y}),
         el('div', {class:'n', text:f.c.titulo}), el('div', {class:'t', text:f.t.t + (precoCurto(f.t) ? ' · ' + precoCurto(f.t) : '')})]));
     });
-    document.getElementById('proxSec').hidden = !px.childNodes.length;
+    document.getElementById('proxSec').hidden = !px.childNodes.length || estado.periodo !== 'futuros';
     // seções por especialidade
     var lista = document.getElementById('lista'); lista.textContent = '';
     AREAS.forEach(function(a){
@@ -251,7 +266,9 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
 
   function card(c){
     var p = c.prox, comMat = c.turmasDet.filter(function(t){ return t.m; });
-    return el('button', {type:'button', class:'cc ' + c.area.cls + (p ? '' : ' passado'), onclick:function(){ abrir(c); }}, [
+    var antigo = estado.periodo === 'antigos';
+    if (antigo) p = null;
+    return el('button', {type:'button', class:'cc ' + c.area.cls + (antigo ? ' antigo' : ''), onclick:function(){ abrir(c, antigo ? c.ultima : null); }}, [
       el('span', {class:'tp', text:tipoNome(c)}),
       el('h3', {text:c.titulo}),
       coordEl(c),
@@ -259,7 +276,8 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
       el('div', {class:'next'}, p ? [
         el('div', null, [el('div', {class:'lbl', text:T('Próximo início','Próximo inicio')}), el('div', {class:'dt', text:dTxt(p.inicio)})]),
         p.m && (p.m.mensalidade || p.m.valor) ? el('div', {class:'pr'}, [el('div', {class:'lbl', text:c.tipo === 'esp' ? T('mensalidade','cuota') : T('valor','valor')}), el('b', {text:c.tipo === 'esp' ? usd(p.m.mensalidade) : usd(p.m.valor)})]) : null
-      ] : [el('div', {class:'none', text:c.turmasDet.some(function(t){ return t.inicio; }) ? T('Turmas já iniciadas · aguardando nova turma','Grupos ya iniciados · esperando nuevo grupo') : T('Sem turma marcada','Sin grupo programado')})])
+      ] : antigo && c.ultima ? [el('div', null, [el('div', {class:'lbl', text:T('Última turma','Último grupo')}), el('div', {class:'dt', text:(c.ultima.t ? c.ultima.t + ' · ' : '') + dTxt(c.ultima.inicio)})])]
+        : [el('div', {class:'none', text:T('Sem turma marcada','Sin grupo programado')})])
     ]);
   }
 
@@ -288,6 +306,7 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
     var g = c.geral || {}, fc = [];
     if (g.matriz) fc.push(arq(T('Matriz curricular','Matriz curricular'), 'PDF', '../' + g.matriz));
     if (g.apoio) fc.push(arq(T('Material de apoio','Material de apoyo'), 'PDF', '../' + g.apoio));
+    if (c.drive) fc.push(el('a', {class:'file', href:c.drive, target:'_blank', rel:'noopener'}, [el('span', {class:'ic', text:'▲'}), el('span', null, [T('Pasta do curso no Drive','Carpeta del curso en Drive'), el('small', {text:T('todos os materiais','todos los materiales')})])]));
     if (c.site) fc.push(el('a', {class:'file', href:c.site, target:'_blank', rel:'noopener'}, [el('span', {class:'ic', text:'↗'}), el('span', null, [T('Página do curso','Página del curso'), el('small', {text:T('landing page com inscrição','landing page con inscripción')})])]));
     if (c.nVideos) fc.push(el('a', {class:'file', href:'../videoteca/index.html?q=' + encodeURIComponent(c.codigo)}, [el('span', {class:'ic', text:'▶'}), el('span', null, [T('Vídeos na Videoteca','Videos en la Videoteca'), el('small', {text:c.nVideos + ' ' + T('vídeos','videos')})])]));
     if (fc.length){ body.appendChild(el('div', {class:'sub', text:T('Do curso','Del curso')})); body.appendChild(el('div', {class:'files'}, fc)); }
@@ -335,6 +354,7 @@ dialog.cd::backdrop{background:rgba(2,4,9,.72);backdrop-filter:blur(6px)}
       })));
     }
     var a = m.arquivos || {}, fs = [];
+    if (t.drive) fs.push(el('a', {class:'file', href:t.drive, target:'_blank', rel:'noopener'}, [el('span', {class:'ic', text:'▲'}), el('span', null, [T('Pasta da turma no Drive','Carpeta del grupo en Drive'), el('small', {text:T('materiais desta turma','materiales de este grupo')})])]));
     if (a.completo) fs.push(arq(T('Apresentação completa','Presentación completa'), 'PDF', '../' + a.completo, T('para mandar ao lead','para enviar al lead')));
     if (a.resumido) fs.push(arq(T('Apresentação resumida','Presentación resumida'), 'PDF', '../' + a.resumido, T('versão curta','versión corta')));
     if (a.informativo) fs.push(arq(T('Informativo da turma','Informativo del grupo'), 'PDF', '../' + a.informativo, T('estrutura e valores','estructura y valores')));

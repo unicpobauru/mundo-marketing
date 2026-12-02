@@ -28,7 +28,7 @@ MM.REGISTRO = [
    descricao:{pt:'Cores oficiais, fontes, logos e a base de PowerPoint da UniCPO e da FAINTER, com download.', es:'Colores oficiales, tipografías, logos y la base de PowerPoint de UniCPO y FAINTER, con descarga.'}},
   {id:'tutoriais', href:'academy/index.html',
    titulo:{pt:'Academy', es:'Academy'},
-   descricao:{pt:'Plataforma de cursos em vídeo: Marketing e onboarding do Comercial.', es:'Plataforma de cursos en video: Marketing y onboarding del Comercial.'}},
+   descricao:{pt:'Plataforma de cursos em vídeo: Marketing e onboarding do Comercial e do CS.', es:'Plataforma de cursos en video: Marketing y onboarding del Comercial y del CS.'}},
   {id:'fotos',
    titulo:{pt:'Banco de fotos', es:'Banco de fotos'},
    descricao:{pt:'78 fotos dos prédios (sede, Homero, auxiliar e auditório) para baixar. Funcionários em breve.', es:'78 fotos de los edificios (sede, Homero, auxiliar y auditorio) para descargar. Funcionarios próximamente.'}},

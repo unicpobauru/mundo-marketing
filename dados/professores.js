@@ -90,6 +90,7 @@ MM.area({
         id: p.id, titulo: p.nome,
         foto: p.foto ? '../assets/fotos/professores/' + p.id + '.jpg' : null,
         categoria: p.cargo ? {pt:'Direção', es:'Dirección'} : p.coord ? {pt:'Coordenador(a)', es:'Coordinador(a)'} : {pt:'Professor(a)', es:'Profesor(a)'},
+        classe: p.cargo ? 'papel-dir' : p.coord ? 'papel-coord' : 'papel-prof', ordem: p.cargo ? 0 : p.coord ? 1 : 2,
         area: p.especialidade || null,
         especialidade: p.cargo || p.especialidade,
         contato: [ig ? '@' + ig : null, tel || null].filter(Boolean).join(' · '),
@@ -108,6 +109,6 @@ MM.area({
         links: links,
         videos: n.length ? {q: p.chave, rotulo:{pt:'Ver vídeos na Videoteca', es:'Ver videos en la Videoteca'}} : null
       };
-    });
+    }).sort(function(a, b){ return a.ordem - b.ordem; });
   }
 });

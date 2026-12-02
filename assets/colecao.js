@@ -141,7 +141,7 @@
 
   // ---------- cartões por layout ----------
   function cardPadrao(def, it, root){
-    var b = el('button', {class:'card', type:'button', onclick:function(){ abrirDetalhe(def, it, root); }});
+    var b = el('button', {class:'card' + (it.classe ? ' ' + it.classe : ''), type:'button', onclick:function(){ abrirDetalhe(def, it, root); }});
     if (def.layout === 'galeria') b.appendChild(it.imagem ? el('img', {class:'thumb-img', src:it.imagem, alt:L(it.titulo), loading:'lazy'}) : el('div', {class:'thumb-img', text:L(it.categoria) || '—'}));
     if (def.layout === 'kit' && it.cor) b.appendChild(el('div', {class:'swatch', style:'background:' + it.cor}));
     if (def.layout === 'kit' && it.imagem) b.appendChild(el('img', {class:'swatch', src:it.imagem, alt:'', loading:'lazy', style:'width:100%;object-fit:cover'}));

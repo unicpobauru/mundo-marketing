@@ -205,8 +205,8 @@
 
     // Academy (bloco largo): plataforma de cursos com abas Marketing e Comercial
     var temas = [['Integração','Integración'],['Mídias','Medios'],['Software','Software'],['Dados','Datos'],['Vendas','Ventas'],['Atendimento','Atención'],['Processos','Procesos'],['Liderança','Liderazgo'],['IA','IA']];
-    b.appendChild(card('wide', 'tutoriais', [ico('tutoriais'), el('h3', {text:L(R.tutoriais.titulo)}), el('p', {text:T('Cursos em vídeo gravados pelo time. Marketing: 9 cursos. Comercial: onboarding.','Cursos en video grabados por el equipo. Marketing: 9 cursos. Comercial: onboarding.')}),
-      el('div', {class:'pills'}, temas.map(function(t){ return el('span', {text:T(t[0], t[1])}); }).concat([el('span', {text:T('Onboarding Comercial','Onboarding Comercial'), style:'border-color:var(--accent-2)'})]))]));
+    b.appendChild(card('wide', 'tutoriais', [ico('tutoriais'), el('h3', {text:L(R.tutoriais.titulo)}), el('p', {text:T('Cursos em vídeo gravados pelo time. Marketing: 9 cursos. Comercial e CS: onboarding.','Cursos en video grabados por el equipo. Marketing: 9 cursos. Comercial y CS: onboarding.')}),
+      el('div', {class:'pills'}, temas.map(function(t){ return el('span', {text:T(t[0], t[1])}); }).concat([el('span', {text:T('Onboarding Comercial','Onboarding Comercial'), style:'border-color:var(--accent-2)'}), el('span', {text:T('Onboarding CS','Onboarding CS'), style:'border-color:var(--ok)'})]))]));
 
     // Kit de marca
     b.appendChild(card('', 'kit', [ico('kit'), el('h3', {text:L(R.kit.titulo)}), el('p', {text:T('Cores, fontes, logos e a base de PowerPoint.','Colores, tipografías, logos y la base de PowerPoint.')})]));
