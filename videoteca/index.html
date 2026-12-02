@@ -498,7 +498,8 @@ const FACETS = [
   {k:'so',  label:'Transferências', get:it=>it.so?['Vieram de Sorocaba']:[], kind:'chips'},
   {k:'ig',  label:'Instagram', get:it=>it.ig?[it.ig.b?'Bombou no Instagram':'Já postado no Instagram']:[], kind:'chips', order:['Bombou no Instagram','Já postado no Instagram']},
   {k:'du',  label:'Duração', get:it=>[it._du], kind:'chips', order:['Até 30 s','30 s – 1 min','1 – 3 min','3 – 15 min','Aula longa (15 min+)']},
-  {k:'c',   label:'Curso', get:it=>/^(ESP|DIPL)\b/.test(it.c||'')?[it.c]:[], kind:'select', alpha:true},
+  // vídeos sem a tag de nenhum curso (ESP/DIPL) entram como "Generalista"
+  {k:'c',   label:'Curso', get:it=>/^(ESP|DIPL)\b/.test(it.c||'')?[it.c]:['Generalista'], kind:'select', alpha:true},
   {k:'pa',  label:'País', get:it=>it._pais.length?it._pais:(it.al?['Não informado (aluno)']:[]), kind:'chips', last:'Não informado (aluno)'},
   {k:'area',label:'Origem', get:it=>[it._area], kind:'chips'},
 ];
@@ -551,7 +552,7 @@ function renderFilters(){
     for(const x of S.sel[f.k]) if(!counts.has(x)) counts.set(x,0);
     let keys=[...counts.keys()];
     if(f.order) keys.sort((a,b)=>f.order.indexOf(a)-f.order.indexOf(b));
-    else if(f.alpha) keys.sort((a,b)=>a.localeCompare(b,'pt'));
+    else if(f.alpha) keys.sort((a,b)=>(a==='Generalista'?-1:b==='Generalista'?1:a.localeCompare(b,'pt')));
     else if(f.sortDesc) keys.sort((a,b)=>b.localeCompare(a));
     else keys.sort((a,b)=>(counts.get(b)-counts.get(a))||a.localeCompare(b,'pt'));
     if(f.k==='ca') keys = M.cats.filter(c=>counts.has(c)).sort((a,b)=>counts.get(b)-counts.get(a));
