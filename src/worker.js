@@ -63,7 +63,8 @@ export default {
     if (ok){
       const resp = await env.ASSETS.fetch(request);
       const r = new Response(resp.body, resp);
-      r.headers.set('Cache-Control', 'private, max-age=300');   // nada de conteúdo interno em cache compartilhado
+      // páginas e dados sempre conferidos no servidor (o navegador só reaproveita se não mudou); fotos e PDFs podem ficar 1 dia
+      r.headers.set('Cache-Control', /\.(jpe?g|png|webp|pdf|zip|ttf|otf|woff2?)$/i.test(u.pathname) ? 'private, max-age=86400' : 'private, no-cache');
       r.headers.set('X-Robots-Tag', 'noindex, nofollow');
       return r;
     }
