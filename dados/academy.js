@@ -61,7 +61,10 @@ var ACADEMY = {
        {titulo:{pt:'Os cursos', es:'Los cursos'}, aulas:[
          {id:'periodontia', titulo:{pt:'Especialização em Periodontia', es:'Especialización en Periodoncia'}, youtube:'74kXYDnIRrM',
           descricao:{pt:'Explicação do curso de Periodontia para o time comercial: o que o aluno aprende, para quem é e como apresentar ao lead.', es:'Explicación del curso de Periodoncia para el equipo comercial: qué aprende el alumno, para quién es y cómo presentarlo al lead.'},
-          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-periodoncia'}]}
+          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-periodoncia'}]},
+         {id:'odontopediatria', titulo:{pt:'Especialização em Odontopediatria', es:'Especialización en Odontopediatría'}, youtube:'1qTV7ZHRs18',
+          descricao:{pt:'Explicação do curso de Odontopediatria para o time comercial: o que o aluno aprende, para quem é e como apresentar ao lead.', es:'Explicación del curso de Odontopediatría para el equipo comercial: qué aprende el alumno, para quién es y cómo presentarlo al lead.'},
+          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-odontopediatria'}]}
        ]}
      ]},
 

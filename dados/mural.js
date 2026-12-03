@@ -7,6 +7,10 @@ MM.area({
   id:'mural', layout:'mural',
   filtros:[{campo:'categoria', rotulo:{pt:'Tipo', es:'Tipo'}}],
   itens:[
+    {id:'academy-odp', data:'2026-12-03', categoria:{pt:'Academy',es:'Academy'},
+     titulo:{pt:'Nova aula no Onboarding Comercial: Odontopediatria',es:'Nueva clase en el Onboarding Comercial: Odontopediatría'},
+     resumo:{pt:'A explicação do curso de Odontopediatria já está na Academy, na aba Comercial.',es:'La explicación del curso de Odontopediatría ya está en la Academy, en la pestaña Comercial.'},
+     testar:{url:'../academy/index.html#curso/onboarding-comercial/odontopediatria', dica:{pt:'Abre a aula direto.',es:'Abre la clase directo.'}}},
     {id:'academy-perio', data:'2026-12-02', categoria:{pt:'Academy',es:'Academy'},
      titulo:{pt:'Primeira aula no Onboarding Comercial: Periodontia',es:'Primera clase en el Onboarding Comercial: Periodoncia'},
      resumo:{pt:'A explicação do curso de Periodontia já está na Academy, na aba Comercial.',es:'La explicación del curso de Periodoncia ya está en la Academy, en la pestaña Comercial.'},
