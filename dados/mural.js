@@ -10,7 +10,7 @@ MM.area({
     {id:'academy-onboarding-esp', data:'2026-12-03', categoria:{pt:'Academy',es:'Academy'},
      titulo:{pt:'Onboarding Comercial: 6 especializações explicadas',es:'Onboarding Comercial: 6 especializaciones explicadas'},
      resumo:{pt:'Harmonização Orofacial, Dentística, Endodontia, Implantodontia, Odontopediatria e Periodontia já estão na Academy, na aba Comercial.',es:'Armonización Orofacial, Dentística, Endodoncia, Implantes, Odontopediatría y Periodoncia ya están en la Academy, en la pestaña Comercial.'},
-     testar:{url:'../academy/index.html#curso/onboarding-comercial', dica:{pt:'Abre o Onboarding Comercial.',es:'Abre el Onboarding Comercial.'}}},
+     testar:{url:'../academy/index.html#comercial', dica:{pt:'Abre a aba Comercial do Academy.',es:'Abre la pestaña Comercial de Academy.'}}},
     {id:'login', data:'2026-11-26', categoria:{pt:'Portal',es:'Portal'},
      titulo:{pt:'Portal fechado com login e senha',es:'Portal cerrado con login y contraseña'},
      resumo:{pt:'O Mundo Marketing agora só abre para quem foi convidado. Cada pessoa entra com o próprio e-mail e senha, e o seu nome aparece no canto da barra.',es:'Mundo Marketing ahora solo abre para quien fue invitado. Cada persona entra con su e-mail y contraseña, y su nombre aparece en la barra.'}},

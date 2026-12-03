@@ -54,31 +54,54 @@ var ACADEMY = {
      descricao:{pt:'Como usar IA para criar, analisar e ganhar tempo.', es:'Cómo usar IA para crear, analizar y ganar tiempo.'},
      modulos:[]},
 
-    {id:'onboarding-comercial', aba:'comercial', cor:'#34AED6', icone:'vendas',
-     titulo:{pt:'Onboarding Comercial', es:'Onboarding Comercial'},
-     descricao:{pt:'Tudo que o time comercial precisa saber para começar: cursos, público, argumentos e ferramentas. Material em preparação.', es:'Todo lo que el equipo comercial necesita saber para empezar: cursos, público, argumentos y herramientas. Material en preparación.'},
-     modulos:[
-       {titulo:{pt:'Os cursos', es:'Los cursos'}, aulas:[
-         {id:'harmonizacao', titulo:{pt:'Especialização em Harmonização Orofacial', es:'Especialización en Armonización Orofacial'}, youtube:'9Vm61PCBJvc',
+    {id:'comercial-harmonizacao', aba:'comercial', cor:'#FF7AB6', icone:'vendas',
+     titulo:{pt:'Harmonização Orofacial', es:'Armonización Orofacial'},
+     descricao:{pt:'Onboarding comercial: o que o aluno aprende na Especialização em Harmonização Orofacial, para quem é e como apresentar ao lead.', es:'Onboarding comercial: qué aprende el alumno en la Especialización en Armonización Orofacial, para quién es y cómo presentarla al lead.'},
+     modulos:[{titulo:{pt:'Onboarding comercial', es:'Onboarding comercial'}, aulas:[
+       {id:'harmonizacao', titulo:{pt:'Explicação do curso', es:'Explicación del curso'}, youtube:'9Vm61PCBJvc',
           descricao:{pt:'Explicação do curso de Harmonização Orofacial para o time comercial: o que o aluno aprende, para quem é e como apresentar ao lead.', es:'Explicación del curso de Armonización Orofacial para el equipo comercial: qué aprende el alumno, para quién es y cómo presentarlo al lead.'},
-          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-aof'}]},
-         {id:'dentistica', titulo:{pt:'Especialização em Dentística', es:'Especialización en Dentística'}, youtube:'W0WCmxMrO_E',
+          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-aof'}]}
+     ]}]},
+    {id:'comercial-dentistica', aba:'comercial', cor:'#F4BE4F', icone:'vendas',
+     titulo:{pt:'Dentística', es:'Dentística'},
+     descricao:{pt:'Onboarding comercial: o que o aluno aprende na Especialização em Dentística, para quem é e como apresentar ao lead.', es:'Onboarding comercial: qué aprende el alumno en la Especialización en Dentística, para quién es y cómo presentarla al lead.'},
+     modulos:[{titulo:{pt:'Onboarding comercial', es:'Onboarding comercial'}, aulas:[
+       {id:'dentistica', titulo:{pt:'Explicação do curso', es:'Explicación del curso'}, youtube:'W0WCmxMrO_E',
           descricao:{pt:'Explicação do curso de Dentística para o time comercial: o que o aluno aprende, para quem é e como apresentar ao lead.', es:'Explicación del curso de Dentística para el equipo comercial: qué aprende el alumno, para quién es y cómo presentarlo al lead.'},
-          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-dentistica'}]},
-         {id:'endodontia', titulo:{pt:'Especialização em Endodontia', es:'Especialización en Endodoncia'}, youtube:'KsWOkLxS-o8',
+          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-dentistica'}]}
+     ]}]},
+    {id:'comercial-endodontia', aba:'comercial', cor:'#FF6B6B', icone:'vendas',
+     titulo:{pt:'Endodontia', es:'Endodoncia'},
+     descricao:{pt:'Onboarding comercial: o que o aluno aprende na Especialização em Endodontia, para quem é e como apresentar ao lead.', es:'Onboarding comercial: qué aprende el alumno en la Especialización en Endodoncia, para quién es y cómo presentarla al lead.'},
+     modulos:[{titulo:{pt:'Onboarding comercial', es:'Onboarding comercial'}, aulas:[
+       {id:'endodontia', titulo:{pt:'Explicação do curso', es:'Explicación del curso'}, youtube:'KsWOkLxS-o8',
           descricao:{pt:'Explicação do curso de Endodontia para o time comercial: o que o aluno aprende, para quem é e como apresentar ao lead.', es:'Explicación del curso de Endodoncia para el equipo comercial: qué aprende el alumno, para quién es y cómo presentarlo al lead.'},
-          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-endodoncia'}]},
-         {id:'implantodontia', titulo:{pt:'Especialização em Implantodontia', es:'Especialización en Implantes'}, youtube:'9FhVRqEDth4',
+          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-endodoncia'}]}
+     ]}]},
+    {id:'comercial-implantodontia', aba:'comercial', cor:'#34AED6', icone:'vendas',
+     titulo:{pt:'Implantodontia', es:'Implantes'},
+     descricao:{pt:'Onboarding comercial: o que o aluno aprende na Especialização em Implantodontia, para quem é e como apresentar ao lead.', es:'Onboarding comercial: qué aprende el alumno en la Especialización en Implantes, para quién es y cómo presentarla al lead.'},
+     modulos:[{titulo:{pt:'Onboarding comercial', es:'Onboarding comercial'}, aulas:[
+       {id:'implantodontia', titulo:{pt:'Explicação do curso', es:'Explicación del curso'}, youtube:'9FhVRqEDth4',
           descricao:{pt:'Explicação do curso de Implantodontia para o time comercial: o que o aluno aprende, para quem é e como apresentar ao lead.', es:'Explicación del curso de Implantes para el equipo comercial: qué aprende el alumno, para quién es y cómo presentarlo al lead.'},
-          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-implante'}]},
-         {id:'odontopediatria', titulo:{pt:'Especialização em Odontopediatria', es:'Especialización en Odontopediatría'}, youtube:'hsXOakbLC3s',
+          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-implante'}]}
+     ]}]},
+    {id:'comercial-odontopediatria', aba:'comercial', cor:'#8ACBBD', icone:'vendas',
+     titulo:{pt:'Odontopediatria', es:'Odontopediatría'},
+     descricao:{pt:'Onboarding comercial: o que o aluno aprende na Especialização em Odontopediatria, para quem é e como apresentar ao lead.', es:'Onboarding comercial: qué aprende el alumno en la Especialización en Odontopediatría, para quién es y cómo presentarla al lead.'},
+     modulos:[{titulo:{pt:'Onboarding comercial', es:'Onboarding comercial'}, aulas:[
+       {id:'odontopediatria', titulo:{pt:'Explicação do curso', es:'Explicación del curso'}, youtube:'hsXOakbLC3s',
           descricao:{pt:'Explicação do curso de Odontopediatria para o time comercial: o que o aluno aprende, para quem é e como apresentar ao lead.', es:'Explicación del curso de Odontopediatría para el equipo comercial: qué aprende el alumno, para quién es y cómo presentarlo al lead.'},
-          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-odontopediatria'}]},
-         {id:'periodontia', titulo:{pt:'Especialização em Periodontia', es:'Especialización en Periodoncia'}, youtube:'2lkBTdLt0vQ',
+          materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-odontopediatria'}]}
+     ]}]},
+    {id:'comercial-periodontia', aba:'comercial', cor:'#36C2B4', icone:'vendas',
+     titulo:{pt:'Periodontia', es:'Periodoncia'},
+     descricao:{pt:'Onboarding comercial: o que o aluno aprende na Especialização em Periodontia, para quem é e como apresentar ao lead.', es:'Onboarding comercial: qué aprende el alumno en la Especialización en Periodoncia, para quién es y cómo presentarla al lead.'},
+     modulos:[{titulo:{pt:'Onboarding comercial', es:'Onboarding comercial'}, aulas:[
+       {id:'periodontia', titulo:{pt:'Explicação do curso', es:'Explicación del curso'}, youtube:'2lkBTdLt0vQ',
           descricao:{pt:'Explicação do curso de Periodontia para o time comercial: o que o aluno aprende, para quem é e como apresentar ao lead.', es:'Explicación del curso de Periodoncia para el equipo comercial: qué aprende el alumno, para quién es y cómo presentarlo al lead.'},
           materiais:[{rotulo:{pt:'Material do curso (Materiais por curso)', es:'Material del curso (Materiales por curso)'}, url:'../cursos/index.html#esp-periodoncia'}]}
-       ]}
-     ]},
+     ]}]},
 
     {id:'onboarding-cs', aba:'cs', cor:'#8ACBBD', icone:'atendimento',
      titulo:{pt:'Onboarding CS', es:'Onboarding CS'},

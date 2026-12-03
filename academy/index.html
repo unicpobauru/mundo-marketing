@@ -101,7 +101,7 @@
   function rota(){
     var h = location.hash.replace(/^#/, '').split('/');
     if (h[0] === 'curso' && h[1]){ var c = ACADEMY.cursos.filter(function(x){ return x.id === h[1]; })[0]; if (c){ abrirCurso(c, h[2]); return; } }
-    if (h[0] === 'comercial' || h[0] === 'marketing') aba = h[0];
+    if (h[0] === 'comercial' || h[0] === 'marketing' || h[0] === 'cs') aba = h[0];
     catalogo();
   }
 
