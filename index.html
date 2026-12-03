@@ -172,9 +172,12 @@
 
     // Videoteca com miniaturas reais (folhas de quadros da própria Videoteca)
     var mos = el('div', {class:'mosaic', 'aria-hidden':'true'});
-    [[0,0],[0,3],[1,5],[2,2],[3,7],[4,1],[5,4],[6,9],[7,6],[8,2],[9,8],[10,3]].forEach(function(p){
-      var sh = ('0' + p[0]).slice(-2);
-      mos.appendChild(el('span', {style:'background-image:url(videoteca/thumbs/sheet_' + sh + '.jpg);background-size:480px 5112px;background-position:-96px -' + (p[1] * 170.4) + 'px'}));
+    // 12 vídeos sorteados a cada vez que a página abre (905 vídeos: 31 folhas de 30, a última com 5)
+    var TOTAL = 905, POR = 30, sorteio = {};
+    while (Object.keys(sorteio).length < 12) sorteio[Math.floor(Math.random() * TOTAL)] = 1;
+    Object.keys(sorteio).forEach(function(n){
+      n = +n; var sh = ('0' + Math.floor(n / POR)).slice(-2), row = n % POR, quadro = 1 + Math.floor(Math.random() * 3);
+      mos.appendChild(el('span', {style:'background-image:url(videoteca/thumbs/sheet_' + sh + '.jpg);background-size:480px 5112px;background-position:-' + (quadro * 96) + 'px -' + (row * 170.4) + 'px'}));
     });
     b.appendChild(card('big', 'videoteca', [mos, el('div', {class:'txt'}, [
       ico('videoteca'), el('h3', {text:'Videoteca', style:'font-size:26px;letter-spacing:-.02em'}),
