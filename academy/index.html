@@ -64,6 +64,40 @@
 .al .ck.ok{background:var(--ok);border-color:var(--ok);color:#05080f}
 .al small{display:block;color:var(--muted);font-size:12px}
 .side-empty{padding:18px 16px;color:var(--muted);font-size:14px}
+.al .ck.qz{border-color:var(--c);color:var(--c);font-weight:800;font-size:11px}
+
+/* quiz */
+.qzbox{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:26px 26px 22px}
+.qz-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qz-lv{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;border:1px solid}
+.qz-lv.f{color:#36C2B4;border-color:#36C2B4}.qz-lv.m{color:#F4BE4F;border-color:#F4BE4F}.qz-lv.d{color:#FF6B6B;border-color:#FF6B6B}
+.qz-top .sc{margin-left:auto;font-weight:700;color:var(--ink)}
+.qzbox .bar{margin:12px 0 20px}
+.qz-q{font-size:clamp(19px,2.4vw,24px);line-height:1.3;letter-spacing:-.02em;margin:0 0 18px}
+.qz-ops{display:grid;gap:10px}
+.qz-op{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);font:inherit;font-size:15px;padding:13px 14px;border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.qz-op:hover:not(:disabled){border-color:var(--c)}
+.qz-op:disabled{cursor:default}
+.qz-op b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:13px}
+.qz-op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--panel-2))}
+.qz-op.ok b{background:var(--ok);color:#05080f}
+.qz-op.no{border-color:#FF6B6B;background:color-mix(in srgb,#FF6B6B 14%,var(--panel-2))}
+.qz-op.no b{background:#FF6B6B;color:#05080f}
+.qz-op.fade{opacity:.55}
+.qz-x{margin-top:16px;border-left:3px solid var(--c);background:rgba(255,255,255,.03);border-radius:0 12px 12px 0;padding:12px 14px;font-size:14.5px;line-height:1.5}
+.qz-x strong{display:block;margin-bottom:3px}
+.qz-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.qz-res{text-align:center;padding:10px 0 4px}
+.qz-res .big{font-size:64px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--c)}
+.qz-res p{color:var(--muted);margin:8px 0 0}
+.qz-niv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.qz-niv div{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--muted)}
+.qz-niv b{display:block;font-size:22px;color:var(--ink)}
+.qz-rev h3{font-size:16px;margin:18px 0 8px}
+.qz-rev li{margin:0 0 12px;font-size:14px;line-height:1.45}
+.qz-rev li span{display:block;color:var(--muted)}
+.qz-rev li em{font-style:normal;color:var(--ok)}
+.qz-pill{font-size:11.5px;font-weight:700;border:1px solid var(--c);color:var(--c);border-radius:999px;padding:2px 8px}
 </style>
 </head>
 <body data-root="../" data-page="academy">
@@ -73,6 +107,7 @@
 <script src="../assets/portal.js"></script>
 <script src="../assets/colecao.js"></script>
 <script src="../dados/academy.js"></script>
+<script src="../dados/quiz.js"></script>
 <script>
 (function(){
   var el = MM.el, L = MM.L, app = document.getElementById('app');
@@ -96,6 +131,12 @@
   function salvar(p){ try { localStorage.setItem(CH, JSON.stringify(p)); } catch(e){} }
   function aulas(c){ var a = []; (c.modulos || []).forEach(function(m){ (m.aulas || []).forEach(function(x){ a.push({m:m, a:x, k:c.id + '/' + x.id}); }); }); return a; }
   function pct(c){ var a = aulas(c); if (!a.length) return 0; var p = prog(); return Math.round(100 * a.filter(function(x){ return p[x.k]; }).length / a.length); }
+
+  // quiz (dados/quiz.js): melhor nota fica neste navegador
+  var QZ = window.QUIZ || {}, CQ = 'mm_quiz';
+  function quizDe(c){ return QZ[c.id] || null; }
+  function notas(){ try { return JSON.parse(localStorage.getItem(CQ)) || {}; } catch(e){ return {}; } }
+  function melhor(c){ return notas()[c.id]; }
 
   var aba = 'marketing';
   function rota(){
@@ -131,7 +172,9 @@
       el('div', {class:'cover'}, [n ? null : el('span', {class:'tag', text:T('Em gravação','En grabación')}), svg(c.icone), el('span', {class:'num', text:('0' + idx).slice(-2)}), el('span', {class:'ttl', text:L(c.titulo)})]),
       el('div', {class:'info'}, [el('p', {text:L(c.descricao)}),
         n ? el('div', {class:'bar'}, [el('i', {style:'width:' + p + '%'})]) : null,
-        el('div', {class:'meta'}, [el('span', {text:n ? n + ' ' + (n > 1 ? T('aulas','clases') : T('aula','clase')) : T('Aulas em breve','Clases pronto')}), n ? el('span', {text:p + '%'}) : null])])
+        el('div', {class:'meta'}, [el('span', {text:n ? n + ' ' + (n > 1 ? T('aulas','clases') : T('aula','clase')) : T('Aulas em breve','Clases pronto')}),
+          quizDe(c) ? el('span', {class:'qz-pill', text:'Quiz' + (melhor(c) != null ? ' · ' + melhor(c) + '/' + quizDe(c).length : '')}) : null,
+          n ? el('span', {text:p + '%'}) : null])])
     ]);
     return b;
   }
@@ -144,6 +187,8 @@
 
   function abrirCurso(c, aulaId){
     app.textContent = '';
+    if (aulaId === 'quiz' && quizDe(c)) return abrirQuiz(c);
+    if (quiz && quiz.c !== c) quiz = null;
     var lista = aulas(c), atual = lista.filter(function(x){ return x.a.id === aulaId; })[0] || lista.filter(function(x){ return !prog()[x.k]; })[0] || lista[0];
     var p = pct(c);
     app.appendChild(el('div', {class:'cv-top', style:'--c:' + c.cor}, [
@@ -171,14 +216,20 @@
       if (i < lista.length - 1) acts.appendChild(el('button', {type:'button', class:'lbtn pri', text:T('Próxima aula','Siguiente clase') + ' →', onclick:function(){
         var pr = prog(); pr[atual.k] = pr[atual.k] || Date.now(); salvar(pr); location.hash = 'curso/' + c.id + '/' + lista[i + 1].a.id; }}));
       (atual.a.materiais || []).forEach(function(m){ acts.appendChild(el('a', {class:'lbtn', href:m.url, target:'_blank', rel:'noopener', text:'↓ ' + L(m.rotulo)})); });
+      if (quizDe(c) && i === lista.length - 1) acts.appendChild(el('a', {class:'lbtn pri', href:'#curso/' + c.id + '/quiz', text:T('Fazer o quiz','Hacer el quiz') + ' →'}));
       info.appendChild(acts);
     } else {
       info.appendChild(el('h2', {text:L(c.titulo)}));
       info.appendChild(el('p', {text:L(c.descricao)}));
     }
     main.appendChild(info);
-    // lista de aulas
-    side.appendChild(el('div', {class:'side-h'}, [T('Conteúdo do curso','Contenido del curso'), el('small', {text:lista.length ? lista.length + ' ' + T('aulas','clases') + ' · ' + (c.modulos || []).length + ' ' + T('módulos','módulos') : T('Aulas em gravação','Clases en grabación')})]));
+    lateral(c, side, atual && atual.k);
+    window.scrollTo(0, 0);
+  }
+
+  function lateral(c, side, ativo){
+    var lista = aulas(c);
+    side.appendChild(el('div', {class:'side-h'}, [T('Conteúdo do curso','Contenido del curso'), el('small', {text:lista.length ? lista.length + ' ' + (lista.length > 1 ? T('aulas','clases') : T('aula','clase')) + ' · ' + (c.modulos || []).length + ' ' + ((c.modulos || []).length > 1 ? T('módulos','módulos') : T('módulo','módulo')) : T('Aulas em gravação','Clases en grabación')})]));
     var sb = el('div', {class:'side-b'}); side.appendChild(sb);
     if (!lista.length) sb.appendChild(el('div', {class:'side-empty', text:T('Nenhuma aula publicada ainda.','Ninguna clase publicada todavía.')}));
     var pr = prog();
@@ -186,11 +237,79 @@
       sb.appendChild(el('div', {class:'mod-h', text:T('Módulo ','Módulo ') + (mi + 1) + ' · ' + L(m.titulo)}));
       (m.aulas || []).forEach(function(a){
         var k = c.id + '/' + a.id;
-        sb.appendChild(el('button', {type:'button', class:'al' + (atual && atual.k === k ? ' on' : ''), onclick:function(){ location.hash = 'curso/' + c.id + '/' + a.id; }}, [
+        sb.appendChild(el('button', {type:'button', class:'al' + (ativo === k ? ' on' : ''), onclick:function(){ location.hash = 'curso/' + c.id + '/' + a.id; }}, [
           el('span', {class:'ck' + (pr[k] ? ' ok' : ''), text:pr[k] ? '✓' : ''}), el('span', null, [L(a.titulo), a.duracao ? el('small', {text:a.duracao}) : null])]));
       });
     });
-    window.scrollTo(0, 0);
+    var qz = quizDe(c);
+    if (qz){
+      var mb = melhor(c);
+      sb.appendChild(el('div', {class:'mod-h', text:T('Teste seus conhecimentos','Pon a prueba lo aprendido')}));
+      sb.appendChild(el('button', {type:'button', class:'al' + (ativo === 'quiz' ? ' on' : ''), onclick:function(){ location.hash = 'curso/' + c.id + '/quiz'; }}, [
+        el('span', {class:'ck qz', text:'?'}), el('span', null, [T('Quiz do curso','Quiz del curso'), el('small', {text:qz.length + ' ' + T('perguntas · fácil, médio e difícil','preguntas · fácil, medio y difícil') + (mb != null ? ' · ' + T('melhor nota','mejor nota') + ' ' + mb + '/' + qz.length : '')})])]));
+    }
+  }
+
+  // ---------- quiz ----------
+  var quiz = null;   // {c, ordem:[{q, ops:[idx...]}], i, resp:[]} — sobrevive à troca de idioma
+  function embaralhar(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function novoQuiz(c){
+    var qs = quizDe(c), ordem = [];
+    ['f','m','d'].forEach(function(n){ embaralhar(qs.filter(function(q){ return q.n === n; })).forEach(function(q){ ordem.push({q:q, ops:embaralhar([0,1,2,3])}); }); });
+    quiz = {c:c, ordem:ordem, i:0, resp:[]};
+  }
+  function tx(v){ return Array.isArray(v) ? T(v[0], v[1]) : v; }
+  var NIV = {f:['Fácil','Fácil'], m:['Médio','Medio'], d:['Difícil','Difícil']};
+
+  function abrirQuiz(c){
+    if (!quiz || quiz.c !== c) novoQuiz(c);
+    app.textContent = '';
+    var qs = quiz.ordem, total = qs.length;
+    app.appendChild(el('div', {class:'cv-top', style:'--c:' + c.cor}, [
+      el('button', {class:'back', type:'button', text:'← ' + T('Voltar à aula','Volver a la clase'), onclick:function(){ location.hash = 'curso/' + c.id; }}),
+      el('h1', {text:'Quiz · ' + L(c.titulo)})]));
+    var main = el('div'), side = el('aside', {class:'side'});
+    app.appendChild(el('div', {class:'cv', style:'--c:' + c.cor}, [main, side]));
+    lateral(c, side, 'quiz');
+    var box = el('div', {class:'qzbox'}); main.appendChild(box);
+    var acertos = quiz.resp.filter(function(r, k){ return r === 0; }).length;
+
+    if (quiz.i >= total){ resultado(c, box); window.scrollTo(0, 0); return; }
+    var it = qs[quiz.i], q = it.q, resp = quiz.resp[quiz.i];
+    box.appendChild(el('div', {class:'qz-top'}, [el('span', {class:'qz-lv ' + q.n, text:tx(NIV[q.n])}),
+      el('span', {text:T('Pergunta ','Pregunta ') + (quiz.i + 1) + T(' de ',' de ') + total}), el('span', {class:'sc', text:acertos + ' ' + (acertos === 1 ? T('acerto','acierto') : T('acertos','aciertos'))})]));
+    box.appendChild(el('div', {class:'bar'}, [el('i', {style:'width:' + Math.round(100 * quiz.i / total) + '%'})]));
+    box.appendChild(el('h2', {class:'qz-q', text:tx(q.q)}));
+    var ops = el('div', {class:'qz-ops'});
+    it.ops.forEach(function(oi, k){
+      var cls = 'qz-op';
+      if (resp != null){ if (oi === 0) cls += ' ok'; else if (oi === resp) cls += ' no'; else cls += ' fade'; }
+      ops.appendChild(el('button', {type:'button', class:cls, disabled:resp != null, onclick:function(){ quiz.resp[quiz.i] = oi; abrirQuiz(c); }},
+        [el('b', {text:'ABCD'[k]}), el('span', {text:tx(q.o[oi])})]));
+    });
+    box.appendChild(ops);
+    if (resp != null){
+      box.appendChild(el('div', {class:'qz-x'}, [el('strong', {text:resp === 0 ? '✓ ' + T('Isso mesmo!','¡Correcto!') : '✗ ' + T('Não é essa.','No es esa.')}), tx(q.x)]));
+      box.appendChild(el('div', {class:'qz-acts'}, [el('button', {type:'button', class:'lbtn pri', text:(quiz.i === total - 1 ? T('Ver resultado','Ver resultado') : T('Próxima pergunta','Siguiente pregunta')) + ' →', onclick:function(){ quiz.i++; abrirQuiz(c); }})]));
+    }
+  }
+
+  function resultado(c, box){
+    var qs = quiz.ordem, total = qs.length, ac = 0, por = {f:[0,0], m:[0,0], d:[0,0]}, erros = [];
+    qs.forEach(function(it, k){ var ok = quiz.resp[k] === 0; por[it.q.n][1]++; if (ok){ ac++; por[it.q.n][0]++; } else erros.push(it); });
+    var ns = notas(); if (ns[c.id] == null || ac > ns[c.id]){ ns[c.id] = ac; try { localStorage.setItem(CQ, JSON.stringify(ns)); } catch(e){} }
+    var pc = ac / total, msg = pc === 1 ? T('Gabaritou! Você domina este curso.','¡Perfecto! Dominas este curso.') : pc >= .8 ? T('Muito bem! Pronto para apresentar ao lead.','¡Muy bien! Listo para presentarlo al lead.') : pc >= .6 ? T('Bom caminho. Revise os pontos abaixo.','Buen camino. Revisa los puntos de abajo.') : T('Vale assistir a aula de novo e refazer.','Conviene ver la clase de nuevo y repetir.');
+    box.appendChild(el('div', {class:'qz-res'}, [el('div', {class:'big', text:ac + '/' + total}), el('p', {text:msg})]));
+    box.appendChild(el('div', {class:'qz-niv'}, ['f','m','d'].map(function(n){ return el('div', null, [el('b', {text:por[n][0] + '/' + por[n][1]}), tx(NIV[n])]); })));
+    if (erros.length){
+      var ul = el('ol');
+      erros.forEach(function(it){ ul.appendChild(el('li', null, [tx(it.q.q), el('span', null, [T('Resposta certa: ','Respuesta correcta: '), el('em', {text:tx(it.q.o[0])})]), el('span', {text:tx(it.q.x)})])); });
+      box.appendChild(el('div', {class:'qz-rev'}, [el('h3', {text:T('Para revisar','Para repasar')}), ul]));
+    }
+    box.appendChild(el('div', {class:'qz-acts'}, [
+      el('button', {type:'button', class:'lbtn pri', text:'↻ ' + T('Refazer o quiz','Repetir el quiz'), onclick:function(){ novoQuiz(c); abrirQuiz(c); }}),
+      el('a', {class:'lbtn', href:'#curso/' + c.id, text:T('Voltar à aula','Volver a la clase')}),
+      el('a', {class:'lbtn', href:'#' + c.aba, text:T('Outros cursos','Otros cursos')})]));
   }
 
   window.addEventListener('hashchange', rota);

@@ -7,6 +7,10 @@ MM.area({
   id:'mural', layout:'mural',
   filtros:[{campo:'categoria', rotulo:{pt:'Tipo', es:'Tipo'}}],
   itens:[
+    {id:'academy-quiz', data:'2026-12-04', categoria:{pt:'Academy',es:'Academy'},
+     titulo:{pt:'Quiz em cada curso do Onboarding Comercial',es:'Quiz en cada curso del Onboarding Comercial'},
+     resumo:{pt:'15 perguntas por especialização (5 fáceis, 5 médias, 5 difíceis), com a explicação de cada resposta e a sua melhor nota.',es:'15 preguntas por especialización (5 fáciles, 5 medias, 5 difíciles), con la explicación de cada respuesta y tu mejor nota.'},
+     testar:{url:'../academy/index.html#curso/comercial-periodontia/quiz', dica:{pt:'Abre o quiz de Periodontia.',es:'Abre el quiz de Periodoncia.'}}},
     {id:'academy-onboarding-esp', data:'2026-12-03', categoria:{pt:'Academy',es:'Academy'},
      titulo:{pt:'Onboarding Comercial: 6 especializações explicadas',es:'Onboarding Comercial: 6 especializaciones explicadas'},
      resumo:{pt:'Harmonização Orofacial, Dentística, Endodontia, Implantodontia, Odontopediatria e Periodontia já estão na Academy, na aba Comercial.',es:'Armonización Orofacial, Dentística, Endodoncia, Implantes, Odontopediatría y Periodoncia ya están en la Academy, en la pestaña Comercial.'},
